@@ -1,0 +1,31 @@
+ch : character
+    length, words, vowels : integer
+Begin
+    length := 0
+    words := 0
+    vowels := 0
+
+    Write("Enter a sentence ending with a point:")
+    Read(ch)
+
+    WHILE ch <> '.' DO
+        length := length + 1
+
+        IF ch IN ['a','e','i','o','u','A','E','I','O','U'] THEN
+            vowels := vowels + 1
+        END_IF
+
+        IF ch = ' ' THEN
+            words := words + 1
+        END_IF
+
+        Read(ch)
+    END_WHILE
+
+    length := length + 1      // count the final point
+    words := words + 1        // count the last word
+
+    Write("Length = ", length)
+    Write("Words = ", words)
+    Write("Vowels = ", vowels)
+End
